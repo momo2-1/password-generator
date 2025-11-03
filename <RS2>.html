@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Password Generator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#0e0d14] text-gray-200 flex items-center justify-center min-h-screen">
+  <div class="w-full max-w-md bg-[#1a1924] p-6 rounded-xl text-center font-mono">
+    <h1 class="text-gray-400 mb-5 tracking-widest">Password Generator</h1>
+
+    <div class="flex justify-between items-center bg-[#2a2933] p-3 rounded mb-5">
+      <span id="pwd" class="text-white text-lg font-semibold">PTx1f5DaFX</span>
+      <button id="copy" class="text-green-400 hover:text-green-300">📋</button>
+    </div>
+
+    <div class="text-left space-y-3 bg-[#2a2933] p-4 rounded">
+      <div class="flex justify-between">
+        <span>Character Length</span>
+        <span id="lenVal" class="text-green-400">10</span>
+      </div>
+      <input id="len" type="range" min="0" max="20" value="10" class="w-full accent-green-400">
+
+      <div class="space-y-1">
+        <label><input id="up" type="checkbox" checked class="accent-green-400"> Uppercase</label><br>
+        <label><input id="low" type="checkbox" checked class="accent-green-400"> Lowercase</label><br>
+        <label><input id="num" type="checkbox" checked class="accent-green-400"> Numbers</label><br>
+        <label><input id="sym" type="checkbox" class="accent-green-400"> Symbols</label>
+      </div>
+    </div>
+
+    <button id="gen" class="mt-5 w-full bg-green-400 text-[#1a1924] font-bold py-2 rounded hover:bg-green-300">
+      GENERATE →
+    </button>
+  </div>
+
+  <script>
+    const pwd=document.getElementById('pwd'),len=document.getElementById('len'),lenVal=document.getElementById('lenVal'),
+    up=document.getElementById('up'),low=document.getElementById('low'),num=document.getElementById('num'),sym=document.getElementById('sym');
+    const sets={up:'ABCDEFGHIJKLMNOPQRSTUVWXYZ',low:'abcdefghijklmnopqrstuvwxyz',num:'0123456789',sym:'!@#$%^&*()_+[]{}<>?/'};
+    const gen=()=>{let chars='';if(up.checked)chars+=sets.up;if(low.checked)chars+=sets.low;if(num.checked)chars+=sets.num;if(sym.checked)chars+=sets.sym;
+      pwd.textContent=chars?Array.from({length:+len.value},()=>chars[Math.floor(Math.random()*chars.length)]).join(''):'P4$5W0rD!';};
+    len.oninput=()=>lenVal.textContent=len.value;
+    document.getElementById('gen').onclick=gen;
+    document.getElementById('copy').onclick=()=>navigator.clipboard.writeText(pwd.textContent);
+  </script>
+</body>
+</html>
