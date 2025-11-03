@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Password Generator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#0e0d14] text-gray-200 font-mono flex items-center justify-center min-h-screen p-4">
+  <div class="w-full max-w-md bg-[#1a1924] p-6 rounded-xl shadow-lg text-center">
+    <h1 class="text-gray-400 text-sm sm:text-base tracking-widest mb-5">Password Generator</h1>
+
+    <!-- Password Display -->
+    <div class="flex justify-between items-center bg-[#2a2933] p-3 sm:p-4 rounded-md mb-5">
+      <span id="pwd" class="text-white text-base sm:text-lg font-semibold break-all">PTx1f5DaFX</span>
+      <button id="copy" class="text-green-400 hover:text-green-300 text-xl sm:text-2xl">📋</button>
+    </div>
+
+    <!-- Options -->
+    <div class="bg-[#2a2933] p-4 sm:p-5 rounded-md space-y-4 text-left">
+      <div class="flex justify-between items-center text-sm sm:text-base">
+        <span>Character Length</span>
+        <span id="lenVal" class="text-green-400 font-semibold">10</span>
+      </div>
+      <input id="len" type="range" min="0" max="20" value="10" class="w-full accent-green-400">
+
+      <div class="space-y-2 text-sm sm:text-base">
+        <label class="flex items-center gap-2"><input id="up" type="checkbox" checked class="accent-green-400">Include Uppercase Letters</label>
+        <label class="flex items-center gap-2"><input id="low" type="checkbox" checked class="accent-green-400">Include Lowercase Letters</label>
+        <label class="flex items-center gap-2"><input id="num" type="checkbox" checked class="accent-green-400">Include Numbers</label>
+        <label class="flex items-center gap-2"><input id="sym" type="checkbox" class="accent-green-400">Include Symbols</label>
+      </div>
+    </div>
+
+    <!-- Generate Button -->
+    <button id="gen"
+      class="mt-5 w-full bg-green-400 text-[#1a1924] font-bold py-3 rounded-md hover:bg-green-300 transition">
+      GENERATE →
+    </button>
+  </div>
+
+  <script>
+    const pwd = document.getElementById('pwd'),
+          len = document.getElementById('len'),
+          lenVal = document.getElementById('lenVal'),
+          up = document.getElementById('up'),
+          low = document.getElementById('low'),
+          num = document.getElementById('num'),
+          sym = document.getElementById('sym'),
+          chars = {
+            up:'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+            low:'abcdefghijklmnopqrstuvwxyz',
+            num:'0123456789',
+            sym:'!@#$%^&*()_+[]{}<>?/'
+          };
+    const genPwd = () => {
+      let pool = '';
+      if (up.checked) pool += chars.up;
+      if (low.checked) pool += chars.low;
+      if (num.checked) pool += chars.num;
+      if (sym.checked) pool += chars.sym;
+      pwd.textContent = pool
+        ? Array.from({ length: +len.value }, () => pool[Math.floor(Math.random() * pool.length)]).join('')
+        : 'P4$5W0rD!';
+    };
+    len.oninput = () => lenVal.textContent = len.value;
+    document.getElementById('gen').onclick = genPwd;
+    document.getElementById('copy').onclick = () => navigator.clipboard.writeText(pwd.textContent);
+  </script>
+</body>
+</html>
