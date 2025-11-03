@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Password Generator</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#0e0d14] text-gray-200 flex items-center justify-center min-h-screen">
+  <div class="w-full max-w-md bg-[#1a1924] p-6 rounded-xl shadow-lg">
+    <h1 class="text-center text-lg font-mono mb-6 tracking-widest text-gray-400">Password Generator</h1>
+
+    <!-- Password display -->
+    <div class="flex items-center justify-between bg-[#2a2933] p-4 rounded-md mb-6">
+      <span id="password" class="text-lg font-mono font-semibold text-white">PTx1f5DaFX</span>
+      <button id="copyBtn" class="text-green-400 hover:text-green-300 transition">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none"
+             viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m0 4h2a2 2 0 012 2v8a2 2 0 01-2 2h-8a2 2 0 01-2-2v-2" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Controls -->
+    <div class="bg-[#2a2933] p-4 rounded-md space-y-4">
+      <div class="flex justify-between items-center">
+        <label class="font-mono text-sm text-gray-300">Character Length</label>
+        <span id="lengthValue" class="text-green-400 font-mono text-lg">10</span>
+      </div>
+      <input id="lengthSlider" type="range" min="0" max="20" value="10"
+             class="w-full accent-green-400">
+
+      <div class="space-y-2 text-sm font-mono">
+        <label class="flex items-center gap-2">
+          <input type="checkbox" id="uppercase" checked class="accent-green-400">
+          Include Uppercase Letters
+        </label>
+        <label class="flex items-center gap-2">
+          <input type="checkbox" id="lowercase" checked class="accent-green-400">
+          Include Lowercase Letters
+        </label>
+        <label class="flex items-center gap-2">
+          <input type="checkbox" id="numbers" checked class="accent-green-400">
+          Include Numbers
+        </label>
+        <label class="flex items-center gap-2">
+          <input type="checkbox" id="symbols" class="accent-green-400">
+          Include Symbols
+        </label>
+      </div>
+    </div>
+
+    <!-- Generate Button -->
+    <button id="generateBtn"
+      class="mt-6 w-full bg-green-400 text-[#1a1924] font-mono font-bold py-3 rounded-md hover:bg-green-300 transition">
+      GENERATE →
+    </button>
+  </div>
+
+  <script>
+    const passwordDisplay = document.getElementById('password');
+    const copyBtn = document.getElementById('copyBtn');
+    const lengthSlider = document.getElementById('lengthSlider');
+    const lengthValue = document.getElementById('lengthValue');
+    const generateBtn = document.getElementById('generateBtn');
+
+    const uppercase = document.getElementById('uppercase');
+    const lowercase = document.getElementById('lowercase');
+    const numbers = document.getElementById('numbers');
+    const symbols = document.getElementById('symbols');
+
+    const upperChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    const lowerChars = 'abcdefghijklmnopqrstuvwxyz';
+    const numberChars = '0123456789';
+    const symbolChars = '!@#$%^&*()_+[]{}<>?/';
+
+    function generatePassword() {
+      let chars = '';
+      if (uppercase.checked) chars += upperChars;
+      if (lowercase.checked) chars += lowerChars;
+      if (numbers.checked) chars += numberChars;
+      if (symbols.checked) chars += symbolChars;
+
+      let password = '';
+      for (let i = 0; i < lengthSlider.value; i++) {
+        password += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      passwordDisplay.textContent = password || 'P4$5W0rD!';
+    }
+
+    generateBtn.addEventListener('click', generatePassword);
+    lengthSlider.addEventListener('input', () => lengthValue.textContent = lengthSlider.value);
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(passwordDisplay.textContent);
+      copyBtn.classList.add('text-green-200');
+      setTimeout(() => copyBtn.classList.remove('text-green-200'), 1000);
+    });
+  </script>
+</body>
+</html>
